@@ -89,3 +89,40 @@ SELECT 	InvoiceLine.*,
 		Track.Name AS NomMorceau
 FROM InvoiceLine
 INNER JOIN Track ON InvoiceLine.TrackId = Track.TrackId;
+
+--12. Requête incluant le nom du morceau acheté et de l'artiste
+
+SELECT 	InvoiceLine.*,
+		Track.Name AS NomMorceau,
+		Artist.Name AS NomArtiste
+FROM InvoiceLine
+INNER JOIN Track ON InvoiceLine.TrackId = Track.TrackId
+INNER JOIN Album ON Track.AlbumId = Album.AlbumId
+INNER JOIN Artist ON Album.ArtistId = Artist.ArtistId;
+
+--13. Requête affichant le nombre de facture par pays
+
+SELECT 	Invoice.BillingCountry AS Pays,
+        COUNT(*) AS NbFacture
+FROM Invoice
+GROUP BY Pays;
+
+--14. Requête affichant le nombre total de morceaux dans chaque playlist
+
+SELECT 	Playlist.Name AS NomPlaylist,
+        COUNT(PlaylistTrack.TrackId) AS NbTrack
+FROM Playlist
+LEFT JOIN PlaylistTrack ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+GROUP BY Playlist.PlaylistId, NomPlaylist;
+
+--15. Requête affichant tous les morceaux, mais sans afficher les IDs. En incluant le nom de l'album, le type de média et le genre
+
+SELECT 	Track.Name AS NomMorceau, Track.Composer AS Compositeur,
+		Track.Milliseconds AS Millisecondes, Track.Bytes AS Octets,
+		Track.UnitPrice AS PrixUnitaire, Album.Title AS NomAlbum,
+		MediaType.Name AS TypeMedia, Genre.Name AS NomGenre
+FROM Track
+LEFT JOIN Album ON Track.AlbumId = Album.AlbumId
+LEFT JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId
+LEFT JOIN Genre ON Track.GenreId = Genre.GenreId;
+
